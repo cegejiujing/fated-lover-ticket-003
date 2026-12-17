@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="四十道日常选择，看看你的心动对象藏在哪座城市，生成一张双人车票。"><meta property="og:title" content="你的心动对象，藏在哪座城市 · 测个究竟"><meta property="og:description" content="四十道日常选择，看看你的心动对象藏在哪座城市，生成一张双人车票。"><link rel="icon" href="data:,"><title>你的心动对象，藏在哪座城市 · 测个究竟</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="四十道日常选择，看看你的心动对象藏在哪座城市，答完会得到一张属于你的城市车票。"><meta property="og:title" content="你的心动对象，藏在哪座城市 · 别处来信"><meta property="og:description" content="四十道日常选择，看看你的心动对象藏在哪座城市，答完会得到一张属于你的城市车票。"><link rel="icon" href="data:,"><title>你的心动对象，藏在哪座城市 · 别处来信</title>
 <style>
 /* cgjj-premium 1.0.0 · MIT-style internal use · procedural assets only */
 /* cgjj-premium · tokens. Each issue overrides these on its own root. */
@@ -797,7 +797,7 @@ summary:active { background: #efe6d2; }
 @keyframes question-in {
   from { opacity: .65; transform: translateY(6px); }
 }
-.result-identity{margin:18px 0;padding:16px 18px;border:1px solid rgba(0,0,0,.14);border-radius:14px;line-height:1.75;text-align:left}.result-identity h3{margin:0 0 8px}.result-identity p{margin:6px 0}
+.result-identity{margin:18px 0;padding:16px 18px;border:1px solid rgba(0,0,0,.14);border-radius:0;line-height:1.75;text-align:left}.result-identity h3{margin:0 0 8px}.result-identity p{margin:6px 0}
 </style>
 <style id="cg-wide-20261215">/* 横屏兼容 2026-12-15：仅 min-width:900px，手机端不变 */
 @media (min-width:900px){
@@ -812,6 +812,24 @@ summary:active { background: #efe6d2; }
  .result-actions{grid-column:1/-1}
  .result-view>.primary{grid-column:1/-1;max-width:520px;margin-inline:auto;width:100%}
 }
+ .chapter{margin-top:12px;font:700 16px var(--cg-serif)}
+.stop{color:#91442e;font-size:14px;border-left:2px solid;padding-left:9px;text-wrap:pretty}
+.result-view{display:block;max-width:660px;margin-inline:auto}
+#export{margin-inline:auto}
+.result-ticket h1{margin:18px auto 14px;text-align:center;line-height:1.24;letter-spacing:.06em}
+.result-ticket h1 span{display:block;font-size:16px;letter-spacing:.12em;margin-bottom:6px}
+.labels{display:flex;justify-content:center;gap:clamp(6px,2.5vw,20px);color:#92412d}
+.labels b,.imprint{font:700 clamp(13px,3.6vw,17px)/1.45 var(--cg-serif);padding:4px .55em;border:1px solid;background:#af5c2c08;letter-spacing:.05em}
+.result-view>.primary{display:flex;max-width:100%;justify-content:center}
+.result-share{text-align:center;font:700 clamp(16px,4.4vw,22px)/1.65 var(--cg-serif);text-wrap:balance}
+.rating{display:flex;gap:10px;align-items:center;font:700 16px var(--cg-serif)}
+.rating span{display:flex;color:#99442c;gap:2px}
+.rating svg{width:18px}
+.imprint{color:#92412d;transform:rotate(-4deg);border:3px double;letter-spacing:.12em}
+.result-identity{border:0;border-top:1px solid var(--cg-rule);padding:12px 0 0}
+.ties{margin-block:16px;font-size:14px}
+.ties button{font:inherit;background:none;border:1px solid;color:var(--cg-ink);padding:8px 12px;margin:6px 8px 0 0}
+.ties button[aria-pressed=true]{background:var(--cg-ink);color:var(--cg-paper)}
 </style>
 
 <!--
@@ -909,7 +927,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
-<main class="cg-paper cg-paper--edge cg-sheet"><header><span>测个究竟</span><span>双人车票</span></header><div id="app"></div></main>
+<main class="cg-paper cg-paper--edge cg-sheet"><header><span>别处来信</span><span>双人车票</span></header><div id="app"></div></main>
 <script>
 /* cgjj-premium runtime · no dependencies · offline.
    Exposes window.CGJJPremium (and module.exports under Node for tests). */
@@ -1149,7 +1167,7 @@ function home(){
   '<h1>你的心动对象，<br>藏在哪座城市？</h1><p>你喜欢一个人怎样靠近你？从四章日常选择里，读出你想和对方一起过的日子。</p></div>'+
   '<div class="stub"><div class="line"><small>40 道情境题 · 可回改</small><small>43 座象征城市</small></div>'+
   button('领取我的车票　→','question(0)','primary')+'</div></section>'+
-  '<p class="fine">城市是虚构故事的取景地。有时你会拿到一张城市车票，有时是一张相处画像，两种都是完整结果。可按期待作答，拿不准也可以跳过。</p></div>');
+  '<p class="fine">答完会得到一张属于你的城市车票。可按期待作答，拿不准也可以跳过。</p></div>');
  landscape(app.querySelector('canvas'));
 }
 
@@ -1175,6 +1193,7 @@ function wrapChinese(text) {
  ).join('');
 }
 
+const stops=['','第一站到了，车票正在慢慢打印。','一半路程，你喜欢被怎样对待已经有了轮廓。','最后十题，终点站就在前面。'];
 function question(i,justPicked=false){
  const enteringFromCover=app.firstElementChild?.classList.contains('cover');
  pos=i;
@@ -1186,7 +1205,9 @@ function question(i,justPicked=false){
    '</b><span class="cg-slip__text">'+esc(o)+'</span></button>';
  });
  show('<section class="question '+(justPicked?'just-picked':'enter')+'"><div class="station"><div class="line">'+
-  '<span class="meta">'+chapters[k]+'</span><small>'+String(i+1).padStart(2,'0')+' / 40</small></div>'+ticks(i)+'</div>'+
+  '<span class="meta">第 '+(k+1)+' 章 · 共 4 章</span><small>'+String(i+1).padStart(2,'0')+' / 40</small></div>'+ticks(i)+
+  '<div class="chapter">'+chapters[k]+'</div>'+
+  (i && i%10===0?'<p class="stop">'+stops[k]+'</p>':'')+'</div>'+
   '<div class="question-body"><h2 tabindex="-1">'+wrapChinese(q[1])+'</h2><div>'+options.join('')+'</div><div class="line nav">'+
   (i?button('上一题','question(pos-1)'):'')+
   button(i===39?'核对答卷':answers[i]<0?'跳过此题':'下一题',i===39?'review()':'question(pos+1)','primary')+'</div></div>'+
@@ -1208,32 +1229,33 @@ function grid(){
  return '<div class="grid">'+seats.join('')+'</div>';
 }
 
+const clue='还有几题没给出偏好，补答后更容易对上城市';
 function review(){
  const blanks=answers.filter(v=>v<0).length,unknown=answers.filter(v=>v===3).length;
  show('<section class="review"><div class="meta review-tag">抵达之前</div><h1>核对你的答卷</h1>'+
   '<p>已给偏好 '+(40-blanks-unknown)+' 题，拿不准 '+unknown+' 题，留空 '+blanks+' 题。点题号可以回改。</p>'+
+  (blanks||unknown?'<p class="stop">'+clue+'</p>':'')+
   grid()+button('揭晓我的车票','reveal()','primary')+'</section>');
 }
 
 function score(a){
  const d=axes.map((_,j)=>{const items=Q.flatMap(([axis,,opts],i)=>axis===j&&a[i]>=0&&a[i]<3?[{i,v:opts[a[i]][1]}]:[]),n=items.length,ch=new Set(items.map(o=>Math.floor(o.i/10))).size,sum=items.reduce((s,o)=>s+o.v,0);return {items,n,ch,sum,units:n?sum*(420/n):0,ok:n>=4&&ch>=2}});
- if(!d.every(x=>x.ok))return {d,names:[],kind:'线索'};
- let best=Infinity,names=[];
- for(const [name,[v]] of Object.entries(cities)){const gaps=d.map((x,i)=>Math.abs(x.units-420*v[i]));if(Math.max(...gaps)>210||d[1].items.filter(o=>o.v===v[1]).length<2)continue;
- const dist=gaps.reduce((s,n)=>s+n,0);if(dist<best){best=dist;names=[name]}else if(dist===best)names.push(name)}
- // 第五轮：混合（双频道）双向证据门槛——D2 值0（行动照顾）与值2（语言回应）各至少2次有效作答；
-// 不满足（如6×0+1×2）进画像按 D2 均值定倾向。max-gap 210/420 不放宽。
- const c0=d[1].items.filter(o=>o.v===0).length,c2=d[1].items.filter(o=>o.v===2).length;
- return {d,names,best,kind:names.length>1?'并列':names.length?'单城':c0>=2&&c2>=2?'混合':'画像'}
+ const sparse=d.some(x=>!x.ok);
+ const ranked=Object.entries(cities).map(([name,[v]])=>{
+  const gaps=d.map((x,i)=>Math.abs((x.n?x.units:420)-420*v[i]));
+  const eligible=!sparse && Math.max(...gaps)<=210 && d[1].items.filter(o=>o.v===v[1]).length>=2;
+  return {name,eligible,dist:gaps.reduce((s,n)=>s+n,0)};
+ });
+ const eligible=ranked.filter(c=>c.eligible);
+ const pool=eligible.length?eligible:ranked;
+ const best=Math.min(...pool.map(c=>c.dist));
+ const names=pool.filter(c=>c.dist===best).map(c=>c.name);
+ const both=[0,2].every(v=>d[1].items.filter(o=>o.v===v).length>=2);
+ return {d,names,best,kind:names.length>1?'并列':'单城',profile:sparse?'线索':both?'双频道':'倾向'};
 }
 const code=a=>a.map(v=>'ABCD'[v]||'-').join('');
 const choice=i=>Q[i][2][answers[i]]?.[0];
 function explain(i){return 'Q'+String(i+1).padStart(2,'0')+' · '+Q[i][1]+'\n你选了「'+choice(i)+'」。'}
-// 第三轮：混合/画像身份称号生成。D2（接收心意的方式）双向/倾向为底 + 最强轴（非 D2 轴中
-// 离中心最远者）组合称号池；不动入选阈值（max-gap 0.5），五分支不变。
-// 第四轮裁决写清：最强轴同分（dev 严格大于才替换）按轴序 D1>D3>D4>D5>D6 先到者胜；
-// 分享句嵌的 D2 选项原文取符合方向者中文字最短一条，同长按题号靠前（稳定排序）；
-// D（拿不准）不进 items，故永不进依据/分享句。
 const axisTag=[['慢热确认','早点说清'],null,['留白自在','常联系'],['缓缓再谈','当场聊开'],['稳稳经营','一起冒险'],['朴实松弛','浪漫仪式']];
 const axisScene=[['关系称呼可以慢慢来','喜欢把关系说在前面'],null,['各自有自己的时间，见面反而更珍惜','日常小事也想第一时间分享'],['有分歧先整理心情，再约好谈完','心里有疙瘩，当天就想说清楚'],['日子按熟悉的节奏过，惊喜慢慢加','新地方新尝试，有人陪就更想去'],['不用大场面，舒服自在最重要','值得记住的日子，要认真准备']];
 const axisTalk=[['确认关系这件事，你喜欢慢慢来，还是早点说清？','你希望对方多早把关系说清？'],null,['两个人一周见几次，你觉得刚刚好？','一天里，你最想在哪个时刻收到对方的消息？'],['吵架后你需要多久，才能心平气和谈完？','有句话没说清，你能带着它过夜吗？'],['周末你更想重复喜欢的老安排，还是试个新的？','下一次临时起意的出发，你想去哪儿？'],['纪念日你更想大张旗鼓，还是吃顿熟悉的饭？','哪个日子，你最希望对方认真为你准备？']];
@@ -1249,7 +1271,7 @@ function genIdentity(r){
  const friend=balanced?'朋友眼中的你：你的喜欢不极端，舒服最重要，谁跟你相处都不累。':axisFriend[bi][pole];
  const tail=balanced?'再加上几种期待刚刚好，不多不少。':'再加上你'+scene+'。';
  let title,contrast,share;
- if(r.kind==='混合'){
+ if(r.profile==='双频道'){
   title=tag+'·双频道派';
   contrast='你接收心意有两个频道：手忙时有人搭把手，心里有话时有人认真听。'+tail;
   // 第五轮：分享证据双向各一条真实选项（各方向文字最短一条，同长题号靠前）
@@ -1267,70 +1289,120 @@ function genIdentity(r){
  }
  return {title,contrast,talk,friend,share};
 }
-function makeReport(){
- const r=score(answers),sig=code(answers),base=cities[r.names[0]],valid=Q.map((_,i)=>i).filter(i=>choice(i)),refs=base?[...new Set((base[2].match(/Q\d\d/g)||[]).map(v=>+v.slice(1)-1))]:[];
+const ticketCopy={
+ 广州:[4,['顺手接过','慢慢熟悉','独处自在'],'菜篮给你，故事我慢慢讲。'],
+ 天津:[4,['细节接话','慢慢熟悉','各有空间'],'隔几天见也好，你还接得上我那半句话。'],
+ 深圳:[5,['早点确认','各赴各约','回家细聊'],'关系想早点定，周六还想各自过。'],
+ 厦门:[4,['安静陪伴','并肩吃饭','不急定名'],'叫什么可以慢慢商量，明天也一起吃吧。'],
+ 南京:[3,['隔天再聊','记得约定','留点空白'],'今晚先不谈，明天几点见得说好。'],
+ 重庆:[5,['陌生食材','一起冒险','动手照顾'],'买了什么先保密，怎么做一起想。'],
+ 苏州:[4,['日常仪式','拿手好菜','认真邀约'],'菜还是老样子，邀请函却要重新写。'],
+ 景德镇:[5,['收藏意外','一起试菜','认真取名'],'菜单先空着，食谱给今天留一页。'],
+ 扬州:[3,['长情养花','稳稳经营','动手照顾'],'又是一年春天，还想和你换那盆土。'],
+ 武汉:[4,['散场长谈','及时聊开','动手帮忙'],'椅子都收了，给我俩再留两把。'],
+ 泉州:[4,['一起经营','及时说清','搭手做饭'],'这顿饭还没吃完，下个月也想和你做。'],
+ 杭州:[4,['大方介绍','午饭碰头','各有安排'],'周六各忙各的，中间那顿饭归我们。'],
+ 青岛:[5,['先说喜欢','常常见面','行动照顾'],'喜欢现在就说，答案可以约个日子给。'],
+ 长沙:[5,['早点确认','天天想见','行动照顾'],'想和你谈以后，也想约好明天那顿饭。'],
+ 宁波:[4,['具体夸奖','及时聊开','认真接话'],'好听的话很多，我想听你记住的那一刻。'],
+ 绍兴:[4,['细节入信','认真邀约','听你说完'],'邀请函再漂亮，我也只想留你写的那句。'],
+ 成都:[5,['真心话局','及时聊开','纪念晚餐'],'纪念日的餐桌，也给真心话留把椅子。'],
+ 无锡:[4,['午饭留空','记得上回','认真倾听'],'周六只留一顿饭，够把上回那页讲完。'],
+ 福州:[4,['抬头就见','各自看书','记住细节'],'你接着看书就好，抬头能碰到你就好。'],
+ 大连:[5,['听到最后','及时说清','明天还见'],'明天还想见你，今晚先把误会聊完。'],
+ 镇江:[3,['记得上次','细节追问','稳稳经营'],'比起夸我做到了，更爱听你问这次怎么做到的。'],
+ 佛山:[4,['一起动手','说清节拍','稳稳经营'],'两双手一起忙，也要说好何时递手。'],
+ 湖州:[4,['认真取名','留下原话','细节入味'],'菜名可以再想，你的原话我想留下。'],
+ 昆明:[5,['初次带路','陌生去处','记住细节'],'路是头一回走，话却接上了上一次。'],
+ 桂林:[5,['照片留字','一起取名','陌生旅程'],'正面留风景，背面写为什么偏爱这一站。'],
+ 宜昌:[5,['轮流决定','陌生小站','及时聊开'],'我愿意跟你下车，回程换你听我指路。'],
+ 贵阳:[5,['临时换站','听见想法','及时聊开'],'目的地可以改，你想去的理由别省略。'],
+ 大理:[4,['随时换站','饭后再谈','动手照顾'],'下一站可以换，刚才那句话别丢。'],
+ 舟山:[4,['先想明白','听你带路','饭后再谈'],'下一站听你的，这一站先让我想明白。'],
+ 嘉兴:[3,['留好书签','各自留白','慢慢经营'],'书签留在这儿，上午留给你自己。'],
+ 洛阳:[3,['隔夜再谈','记得进度','稳稳经营'],'昨晚的话今天说，上次没练完的下周接着练。'],
+ 常州:[4,['菜谱留白','记下笑话','一起经营'],'明年再做这道菜，今天的笑话先记下。'],
+ 南通:[4,['周年邀约','一起备菜','细水长流'],'做过好多遍的菜，今天想正式请你吃。'],
+ 珠海:[4,['亲手回信','午饭之约','周年仪式'],'午饭可以提前约，信要见面亲手给。'],
+ 烟台:[5,['天天想见','认真邀约','周年仪式'],'昨天才见过，今天也想正式邀请你。'],
+ 西安:[5,['珍惜答应','早点确认','周年重温'],'记得周年是哪天，更记得你怎么答应。'],
+ 合肥:[5,['承诺兑现','一起决定','正式邀约'],'订票前一起答，今天这顿让我请。'],
+ 芜湖:[4,['明天再谈','认真邀约','动手照顾'],'今晚先把饭做好，明天再把话说完。'],
+ 九江:[4,['留有下文','细节入信','明天再谈'],'信里写开心的事，见面也听未完的话。'],
+ 宜宾:[4,['糊照也留','及时聊开','动手帮忙'],'照片糊一点也想留，桌上的话却想听清。'],
+ 太原:[5,['收好请柬','及时聊开','留把椅子'],'邀请函收好了，椅子拉回来再聊聊。'],
+ 漳州:[4,['一起挑照','动手照顾','日常留影'],'碗我先洗，照片等你一起挑。'],
+ 温州:[4,['记下原话','认真倾听','日常留影'],'晚饭照旧，有一句话却值得写下来。']
+};
+function makeReport(index){
+ const r=score(answers),sig=code(answers),city=r.names[index],base=cities[city],valid=Q.map((_,i)=>i).filter(i=>choice(i)),refs=base?[...new Set((base[2].match(/Q\d\d/g)||[]).map(v=>+v.slice(1)-1))]:[];
  const different=base?valid.filter(i=>sig[i]!==base[3][i]):[];
  const idx=[...new Set([...different.filter(i=>refs.includes(i)),...refs,...different,20,23,11,14,...valid])].filter(i=>choice(i)).slice(0,3);
  let reasons=idx.map(explain);
- let heading,subtitle,sections=[],share,gen=null,limit='这张票描写本次选择中的相处期待，城市仅作故事取景。';
- if(r.kind==='单城'){
- heading=r.names[0];subtitle=base[1];
+ const [stars,tags,quote]=ticketCopy[city];
+ const heading='与你最合拍的城市 · '+city;
+ let sections=[],share=quote;
+ if(!valid.length) sections=[base[2].split('。').slice(0,2).join('。')+'。'];
+ else {
  const parts=base[2].split(/\n\s*\n/);if(sig===base[3]){sections=parts.filter(p=>!/Q\d\d/.test(p));share=parts.at(-1).replace(/^\*\*.*?\*\*\s*/,'')}
  else{const moment=({0:'在见面的节奏上',1:'说到希望怎样被关心时',2:'平常安排时间时',3:'有句话没说清的时候',4:'计划一起做点事时',5:'到了值得记住的日子'})[Q[idx[0]][0]];
  sections=['**这一次的相处约定**　'+moment+'，最贴近你的是「'+choice(idx[0])+'」。'+(idx[1]!=null?'另一处你也有明确期待：「'+choice(idx[1])+'」。':'')];
- share='在'+heading+'，我想和你这样相处：'+choice(idx[0])+'。';
- if(heading==='昆明'&&answers[14]===2){sections.unshift('**车票故事**　想象在昆明，两个人刚选好周末的去处。你把带来的旧书拿出来，对方陪你摊开两册，问：“你最想先翻哪一页？”接下来从哪一页讲起，由你选。');share='一起摊开书，你问我最想先翻哪一页。'}
- else sections.unshift('**剧本取景 · '+heading+'**　'+base[2].split('。').slice(0,2).join('。')+'。');}
- }else if(r.kind==='并列'){heading=r.names.join(' × ');subtitle='同一份期待，'+r.names.length+'处风景';if(heading==='广州 × 重庆'&&sig==='AACACBABAACCBCCABAACBABBABCACCAAABBBCCCC'){reasons=[10,26,38].map(explain);sections=extras[0].split(/\n\s*\n/);share='招牌菜先留着。下一站，你和我各挑一次。'}else{sections=r.names.map(n=>'**'+n+'**　'+cities[n][1]+'。'+cities[n][2].split('\n\n')[0]);share=r.names.map(n=>n+' · '+cities[n][1]).join(' ／ ')}}
- else if(r.kind==='混合'){heading='你的相处画像';gen=genIdentity(r);subtitle=gen.title;share=gen.share;if(sig==='AACACBABAABCBCCABAACCABBABAACCCAABBBCCCC'){reasons=[1,23,20].map(explain);sections=extras[1].split(/\n\s*\n/);}else{sections=[0,2].map(v=>explain(r.d[1].items.find(o=>o.v===v).i));}limit='你的选择随情境变化，目前保留生活画像。'}
- else if(r.kind==='画像'){heading='你的组合偏好';gen=genIdentity(r);subtitle=gen.title;share=gen.share;sections=[r.d[1].items.every(o=>o.v===1)?'你希望有人先陪你把手边的事做完，也愿意留一会儿听你说。对你来说，这两步连起来，才像一次完整的关心。':'你在不同场景里有自己的取舍。下面这些选择，写出了本次更希望怎样相处。'];limit='这组选择尚未同时落入某个城市剧本的六轴范围。'}
- else {heading=valid.length?'你的关系线索':'这趟车票先留空';subtitle=valid.length?'从有感觉的小事读起':'先从一个小场景开始';sections=valid.length?reasons:['忙完回家，你最盼着有人替你接走什么，或者问你哪一句？'];share=valid.length?'我已经知道，一种合心意的回应是「'+choice(idx[0])+'」。':sections[0];limit='每轴至少四个有效选择、跨两章，才解释整体方向。'}
- return {...r,heading,subtitle,sections,share,limit,reasons,gen}
+ share='在'+city+'，我想和你这样相处：'+choice(idx[0])+'。';
+ if(city==='昆明'&&answers[14]===2){sections.unshift('**车票故事**　想象在昆明，两个人刚选好周末的去处。你把带来的旧书拿出来，对方陪你摊开两册，问：“你最想先翻哪一页？”接下来从哪一页讲起，由你选。');share='一起摊开书，你问我最想先翻哪一页。'}
+ else sections.unshift('**剧本取景 · '+city+'**　'+base[2].split('。').slice(0,2).join('。')+'。');}
+ }
+ if(sig==='AACACBABAACCBCCABAACBABBABCACCAAABBBCCCC'){
+  reasons=[10,26,38].map(explain);
+  sections=extras[0].split(/\n\s*\n/);
+ }
+ const gen=r.profile==='线索'?null:genIdentity(r);
+ if(r.profile==='双频道'){
+  gen.notes=sig==='AACACBABAABCBCCABAACCABBABAACCCAABBBCCCC'
+   ?extras[1].split(/\n\s*\n/):[0,2].map(v=>explain(r.d[1].items.find(o=>o.v===v).i));
+ }else if(gen){
+  gen.notes=[r.d[1].items.every(o=>o.v===1)?'你希望有人先陪你把手边的事做完，也愿意留一会儿听你说。对你来说，这两步连起来，才像一次完整的关心。':'你在不同场景里有自己的取舍。下面这些选择，写出了本次更希望怎样相处。'];
+ }
+ return {...r,city,heading,sections,share,reasons,gen,stars,tags,quote}
 }
 const fmt=t=>esc(t).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replaceAll('\n','<br>');
-const ticketBrand = '测个究竟　／　双人车票';
-const ticketMeta = r => r.kind+' · 你的双人车票';
+const ticketBrand = '别处来信　／　双人车票';
+const ticketMeta = r => '双人车票 · 即将到站';
 const ticketNumber = () => 'No. '+code(answers);
-const ticketSeed = r => Math.max(0,Object.keys(cities).indexOf(r.names[0]));
+const ticketSeed = r => Math.max(0,Object.keys(cities).indexOf(r.city));
 const ticketCanvas = CGJJPremium.canvas;
 let ticketTooth;
 ticketCanvas.loadTooth().then(img => { ticketTooth = img; }, () => {});
 
 
 function identityBlock(r){
- let title,contrast,talk,mate='',friend='',storyTitle='';
- if(r.kind==='单城'||r.kind==='并列'){
-   const names=r.names, base=cities[names[0]], id0=identity[names[0]];
-   title=names.map(n=>identity[n][0]+' · '+n).join(' × ');
-   storyTitle=names.map(n=>cities[n][1]).join(' ／ ');
-   contrast=id0[1]; talk=id0[2]; friend=id0[3];
-   if(names.length>1){contrast=names.map(n=>n+'：'+identity[n][1]).join(' ');friend=names.map(n=>n+'：'+identity[n][3]).join(' ');talk=names.map(n=>n+'：'+identity[n][2]).join(' ');}
+   const base=cities[r.city],id0=identity[r.city];
+   const [title,contrast,talk,friend]=id0,storyTitle=base[1];
    const vec=base[0];
    let near=null,far=null,nd=99,fd=-1;
-   for(const n in cities){ if(names.includes(n)) continue;
+   for(const n in cities){ if(n===r.city) continue;
      const d=cities[n][0].reduce((s,v,i)=>s+Math.abs(v-vec[i]),0);
      if(d<nd){nd=d;near=n} if(d>fd){fd=d;far=n} }
    const axisDiff=(other)=>{let ai=0,bd=-1;vec.forEach((v,i)=>{const d=Math.abs(v-cities[other][0][i]);if(d>bd){bd=d;ai=i}});return axes[ai]};
-   mate='<p><b>最合拍</b>　'+esc(near)+' · '+esc(identity[near][0])+'——一个是'+esc(id0[0])+'，一个是'+esc(identity[near][0])+'，你们靠近人的方式接近，聊起来不费劲。</p>'+
+   const mate='<p><b>最合拍</b>　'+esc(near)+' · '+esc(identity[near][0])+'——一个是'+esc(id0[0])+'，一个是'+esc(identity[near][0])+'，你们靠近人的方式接近，聊起来不费劲。</p>'+
         '<p><b>节奏最不同</b>　'+esc(far)+' · '+esc(identity[far][0])+'——你们在'+esc(axisDiff(far))+'上最不一样。不是不好，是靠近人的方式不同，聊起来反而容易碰出新想法。</p>';
- } else if(r.gen) {
-   title=r.gen.title; contrast=r.gen.contrast; talk=r.gen.talk; friend=r.gen.friend;
- } else {
-   title=r.subtitle; contrast='你的心动不看场面，看细节：'+r.share;
-   talk='你心动的时候，是先被一句话打动，还是先被一件小事打动？';
-   friend='朋友眼中的你：你的喜欢要看当时那件事，不能一概而论。';
- }
- return '<section class="result-identity"><h3>你的心动身份</h3>'+
+ const profile=r.gen;
+ return '<section class="result-identity">'+mate+'</section>'+
+  '<section class="result-identity"><h3>你期待的相处方式</h3>'+
+  (profile?'<p><b>'+esc(profile.title)+'</b></p><p>'+esc(profile.contrast)+'</p>'+
+   '<details><summary>展开相处细节</summary>'+[profile.friend,profile.share,profile.talk,...profile.notes].map(t=>'<p>'+fmt(t)+'</p>').join('')+'</details>':
+   '<p>'+clue+'</p><p>'+(r.reasons.length?fmt(r.reasons[0]):'忙完回家，你最盼着有人替你接走什么，或者问你哪一句？')+'</p>')+
+  '</section><details><summary>展开完整解读</summary><h3>你的心动身份</h3>'+
   '<p><b>炫耀称号</b>　'+esc(title)+'</p>'+
   (storyTitle?'<p><b>你在等的人</b>　'+esc(storyTitle)+'</p>':'')+
   '<p><b>反差一下</b>　'+esc(contrast)+'</p>'+
   '<p><b>朋友视角</b>　'+esc(friend)+'</p>'+
   '<p><b>转发金句</b>　'+esc(r.share)+'</p>'+
-  '<p><b>聊聊</b>　'+esc(talk)+'</p>'+mate+'</section>';
+  '<p><b>聊聊</b>　'+esc(talk)+'</p>';
 }
 
-function result() {
- report = makeReport();
+const starPath='M10 1L12.8 6.8L19 7.7L14.5 12.1L15.6 18.4L10 15.4L4.4 18.4L5.5 12.1L1 7.7L7.2 6.8Z';
+function result(index=0) {
+ report = makeReport(index);
  const r = report;
  const records = r.d.map((x,i) =>
   '<div class="record-row"><dt>'+axes[i]+' · '+(x.ok?(x.sum/x.n).toFixed(2):'线索不足')+
@@ -1338,14 +1410,19 @@ function result() {
  ).join('');
  const reasons = r.reasons.length ? '<section class="result-reasons"><h3>你的答案依据</h3>'+
   r.reasons.map(t => '<p class="reason">'+fmt(t)+'</p>').join('')+'</section>' : '';
- show('<div class="result-view"><section class="result-ticket cg-sheet"><div class="ticket-face">'+
-  '<div class="ticket-band">'+ticketBrand+'</div>'+
+ const ties=r.names.length>1?'<div class="ties">同样合拍 · 切换车票<br>'+r.names.map((n,i)=>
+  '<button aria-pressed="'+(i===index)+'" onclick="result('+i+')">'+n+'</button>').join('')+'</div>':'';
+ const stars=Array.from({length:5},(_,i)=>'<svg aria-hidden="true" viewBox="0 0 20 20"><path stroke="currentColor" fill="'+(i<r.stars?'currentColor':'none')+'" d="'+starPath+'"/></svg>').join('');
+ show('<div class="result-view"><section data-share-zone class="result-ticket cg-sheet"><div class="ticket-face">'+
+  '<div class="ticket-band line">双人车票<span>心动专列　／　两人同行</span></div>'+
   '<div class="print-window cg-halftone"><canvas class="art" width="840" height="245"></canvas></div>'+
-  '<div class="meta">'+ticketMeta(r)+'</div><h1 class="cg-foil-ink" tabindex="-1">'+esc(r.heading)+
-  '</h1><h3>'+esc(r.subtitle)+'</h3><p class="result-share">'+fmt(r.share)+'</p></div>'+
-  '<div class="stub"><p class="fine">'+wrapChinese(r.limit)+'</p></div></section>'+
-  button('生成分享车票','ticket()','primary')+'<div id="export"></div>'+
-  '<div class="result-notes">'+r.sections.map(t => '<p>'+fmt(t)+'</p>').join('')+'</div>'+identityBlock(r)+reasons+
+  '<h1 class="cg-foil-ink" tabindex="-1"><span>与你最合拍的城市 · </span>'+r.city+'</h1>'+
+  '<div class="labels">'+r.tags.map(t=>'<b>'+t+'</b>').join('')+'</div>'+
+  '<p class="result-share">'+r.quote+'</p></div>'+
+  '<div class="stub line"><div><div class="rating">心动指数 <span role="img" aria-label="'+r.stars+'星">'+stars+'</span></div>'+
+  '<small>编辑部主观指数</small></div><b class="imprint">别处来信</b></div></section>'+
+  ties+button('生成分享车票','ticket()','primary')+'<div id="export"></div>'+
+  identityBlock(r)+'<div class="result-notes">'+r.sections.map(t => '<p>'+fmt(t)+'</p>').join('')+'</div>'+reasons+'</details>'+
   '<details class="result-records"><summary>查看六维记录</summary><dl>'+records+'</dl></details>'+
   '<div class="result-actions">'+button('回改答卷','review()')+button('重新测试','restart()')+'</div></div>');
  landscape(app.querySelector('canvas'),ticketSeed(r));
@@ -1417,31 +1494,9 @@ function ticket() {
  const width = c.width = 840;
  const titleFont = document.fonts?.check('700 64px "CGJJ 003 Serif"', r.heading)
   ? '"CGJJ 003 Serif", serif' : 'serif';
- const blocks = [
-  [r.heading, 64, '700 64px '+titleFont],
-  [r.subtitle, 39],
-  [r.share, 33],
-  ...(r.kind==='并列' ? r.names.map(n => [n+' · '+cities[n][1], 30]) : []),
-  [r.limit, 24]
- ];
- const lines = [];
- for (const [text, size, font = size+'px sans-serif'] of blocks) {
-  g.font = font;
-  let line = '';
-  for (const ch of text) {
-   if (line && g.measureText(line+ch).width > 700) {
-    lines.push({line, font, advance: size*1.5});
-    line = '';
-   }
-   line += ch;
-  }
-  lines.push({line, font, advance: size*1.5}, {line: '', advance: 18});
- }
-
- const bandHeight = 74, artY = 100, artHeight = 212, artX = 56;
- const typeY = 354, textY = 369;
- const seam = Math.ceil(textY + lines.reduce((sum, row) => sum+row.advance, 0) + 17);
- const height = c.height = seam + 104;
+ const bandHeight=74, artY=106, artX=56, artHeight=(width-2*artX)*245/840;
+ const seam=740;
+ const height = c.height = seam + 126;
  g.fillStyle = '#fffaf0';
  g.fillRect(0, 0, width, height);
  if (ticketTooth) ticketCanvas.paintTooth(g, width, height, ticketTooth, {strength:.65});
@@ -1458,7 +1513,8 @@ function ticket() {
  g.fill();
  g.fillStyle = '#fff7e9';
  g.font = '700 25px sans-serif';
- g.fillText(ticketBrand, artX, 46);
+ g.fillText('双人车票', artX, 46);
+ g.fillText('心动专列　／　两人同行',width-artX-275,46);
  g.fillStyle = '#f9f4e880';
  g.fillRect(artX, bandHeight-6, width-2*artX, 1);
 
@@ -1466,28 +1522,43 @@ function ticket() {
  g.drawImage(art, artX, artY, width-2*artX, artHeight);
  g.strokeStyle = '#214c4560';
  g.strokeRect(artX+.5, artY+.5, width-2*artX-1, artHeight-1);
- g.fillStyle = '#94452f';
- g.font = '700 25px sans-serif';
- g.fillText(r.kind+'　／　关系故事', artX, typeY);
-
- let y = textY;
- g.fillStyle = '#214c45';
- for (const {line, font, advance} of lines) {
-  y += advance;
-  if (!line) continue;
-  g.font = font;
-  g.fillText(line, artX, y-12);
+ g.fillStyle='#214c45';
+ g.textAlign='center';
+ g.font='700 36px '+titleFont;
+ g.fillText('与你最合拍的城市 ·',420,390);
+ g.font='900 82px '+titleFont;
+ g.fillText(r.city,420,493);
+ g.strokeStyle=g.fillStyle='#94452f';
+ g.font='700 32px '+titleFont;
+ r.tags.forEach((t,i)=>{
+  const x=194+i*226;
+  g.lineWidth=2;
+  g.strokeRect(x-94,537,188,62);
+  g.fillText(t,x,580);
+ });
+ g.fillStyle='#214c45';
+ g.font='700 34px '+titleFont;
+ g.fillText(r.quote,420,674,716);
+ g.textAlign='left';
+ g.font='700 30px '+titleFont;
+ g.fillText('心动指数',artX,seam+74);
+ g.fillStyle=g.strokeStyle='#94452f';
+ for(let i=0;i<5;i++){
+  g.save(); g.translate(194+i*38,seam+46); g.scale(1.6,1.6);
+  g.lineWidth=1;
+  const path=new Path2D(starPath);
+  if(i<r.stars)g.fill(path);
+  g.stroke(path); g.restore();
  }
- g.font = '22px sans-serif';
- g.fillText('城市意象　·　为这次选择留一张票', artX, seam+58);
- g.font = '18px monospace';
- g.fillStyle = '#665c50';
- g.fillText(ticketNumber(), artX, seam+84);
-
+ g.fillStyle='#665c50';
+ g.font='21px sans-serif';
+ g.fillText('编辑部主观指数',398,seam+71);
+ g.font='700 28px '+titleFont;
+ g.fillText('别处来信',666,seam+92);
  const foil = ticketCanvas.foilGradient(g, 20, 20, width-40, height-40);
  ticketCanvas.drawCorners(g, 20, 20, width-40, height-40, 20, foil, 2);
  // Print both rings and the horizontal seal text on the perforation.
- const sealX = width-111;
+ const sealX = width-119;
  g.strokeStyle = g.fillStyle = '#a34b34';
  for (const [radius, strokeWidth] of [[47, 4], [38, 1.5]]) {
   g.lineWidth = strokeWidth;
@@ -1516,9 +1587,14 @@ function ticket() {
  g.globalCompositeOperation = 'source-over';
 
  const url = c.toDataURL('image/png'), box = document.querySelector('#export');
- box.innerHTML = '<img class="saved" alt="本次生成的分享车票" src="'+url+'"><a class="save cg-cta" download="双人车票-'+
-  esc(r.heading)+'.png" href="'+url+'">下载 PNG 车票</a><p class="fine">也可长按上图保存。</p>';
+ box.innerHTML = '<img class="saved" alt="本次生成的分享车票" src="'+url+'"><a class="save cg-cta" download="别处来信-双人车票-'+
+  esc(r.heading)+'.png" href="'+url+'">下载 PNG 车票</a><p class="fine">也可长按上图保存。</p>'+button('收起分享图','closeTicket()');
  box.scrollIntoView();
+}
+function closeTicket(){
+ document.querySelector('#export').replaceChildren();
+ app.querySelector('.result-view > .primary').focus({preventScroll:true});
+ window.scrollTo(0,0);
 }
 home()
 </script></html>
